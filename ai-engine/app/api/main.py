@@ -346,6 +346,8 @@ def annotation_export(reviewer: str, project_id: str | None = None):
 def annotation_stats_endpoint(project_id: str | None = None):
     """How often annotators accept the pre-label, overall / per category / per confidence band."""
     from app.annotation.prelabel import annotation_stats
+import utils.transport
+import utils.session
     return annotation_stats([r for r in store.latest().values() if project_id in (None, r["project_id"])])
 
 
